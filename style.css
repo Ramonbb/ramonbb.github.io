@@ -1374,10 +1374,6 @@ a:focus-visible {
   font-weight: 700;
 }
 
-html:lang(es) body[data-page="communication"] p[lang="en"] {
-  display: none;
-}
-
 body[data-page="communication"] main {
   overflow-wrap: anywhere;
 }

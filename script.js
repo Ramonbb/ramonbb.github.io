@@ -5,10 +5,10 @@ const translations = {
     communication: {
       "title": "Science Communication",
       "intro": "This section features articles and other contributions aimed at communicating academic research findings to non-specialist audiences.",
-      "article": "What online reviews reveal: what makes dining at a Michelin-starred restaurant exceptional",
-      "source": "The Conversation Spain · December 3, 2026",
-      "summary": "An analysis of more than 70,000 online reviews reveals which aspects of the dining experience determine customer satisfaction with Michelin-starred restaurants in Spain.",
-      "read": "Read the article in Spanish"
+      read: "Read the article",
+      readTranslated: "Read the article in Spanish",
+      languageNote: "Article published in Spanish",
+      error: "Unable to load science communication activities."
     },
     nav: {
       home: "Home",
@@ -283,10 +283,10 @@ const translations = {
     communication: {
       "title": "Divulgación científica",
       "intro": "Esta sección reúne artículos y otras contribuciones orientadas a acercar los resultados de la investigación académica a un público no especializado.",
-      "article": "Lo que cuentan las reseñas online: qué hace excepcional la experiencia de comer en un restaurante con estrella Michelin",
-      "source": "The Conversation España · 3 de diciembre de 2026",
-      "summary": "Un análisis de más de 70.000 reseñas online revela qué aspectos de la experiencia gastronómica determinan la satisfacción de los clientes de los restaurantes españoles con estrella Michelin.",
-      "read": "Leer el artículo"
+      read: "Leer el artículo",
+      readTranslated: "Leer el artículo en inglés",
+      languageNote: "Artículo publicado en inglés",
+      error: "No se han podido cargar las actividades de divulgación."
     },
     nav: {
       home: "Inicio",
@@ -1306,6 +1306,71 @@ async function loadReferences() {
   renderReferences();
 }
 
+let communications = [];
+
+function communicationLink(url, label, className = "") {
+  const link = createElement("a", className, label);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function renderCommunications() {
+  const list = document.getElementById("communication-list");
+  if (!list) return;
+  const lang = currentLanguage;
+  const labels = translations[lang].communication;
+  if (communications === null) {
+    list.textContent = labels.error;
+    return;
+  }
+
+  const dates = new Intl.DateTimeFormat(lang === "es" ? "es-ES" : "en-US", {
+    dateStyle: "long", timeZone: "UTC"
+  });
+  list.replaceChildren(...communications.map(item => {
+    const card = createElement("article", "resource-card detailed");
+    card.id = item.id;
+    const source = createElement("p", "resource-meta-row");
+    const date = dates.format(new Date(item.date));
+    source.append(createElement("strong", "", item.source[lang] + " · " + date));
+    card.append(
+      createElement("h2", "resource-title", item.title[lang]),
+      source,
+      createElement("p", "resource-description", item.summary[lang])
+    );
+    const translated = item.publicationLanguage === (lang === "es" ? "en" : "es");
+    if (translated) card.append(createElement("p", "resource-meta-row", labels.languageNote));
+    if (item.doi && item.doiUrl) {
+      const doi = createElement("p", "resource-meta-row");
+      doi.append(createElement("strong", "", "DOI: "), communicationLink(item.doiUrl, item.doi));
+      card.append(doi);
+    }
+    const actions = createElement("div", "card-actions");
+    const button = communicationLink(item.articleUrl, translated ? labels.readTranslated : labels.read, "button primary");
+    button.hreflang = item.publicationLanguage;
+    actions.append(button);
+    card.append(actions);
+    return card;
+  }));
+}
+
+async function loadCommunications() {
+  if (!document.getElementById("communication-list")) return;
+  try {
+    const response = await fetch("data/communications.json");
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    communications = data.sort((a, b) => b.date.localeCompare(a.date));
+    renderCommunications();
+  } catch (error) {
+    console.error("data/communications.json", error);
+    communications = null;
+    renderCommunications();
+  }
+}
+
 function applyLanguage(language) {
   currentLanguage = translations[language] ? language : "en";
   document.documentElement.lang = currentLanguage;
@@ -1356,6 +1421,7 @@ function applyLanguage(language) {
   renderPublications();
   renderResearchResources();
   renderReferences();
+  renderCommunications();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -1469,6 +1535,7 @@ document.addEventListener("DOMContentLoaded", () => {
   loadPublications();
   loadResearchResources();
   loadReferences();
+  loadCommunications();
 
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
