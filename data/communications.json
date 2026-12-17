@@ -1,6 +1,15 @@
 [
   {
     "id": "michelin-online-reviews-2026",
+    "image": "images/michelin_photo.png",
+    "imageAlt": {
+      "es": "Plato de alta cocina servido en un restaurante",
+      "en": "Fine-dining dish served in a restaurant"
+    },
+    "imageLinkLabel": {
+      "es": "Leer el artículo en The Conversation",
+      "en": "Read the article in The Conversation"
+    },
     "type": "article",
     "date": "2026-12-03",
     "source": {
