@@ -1378,6 +1378,32 @@ body[data-page="communication"] main {
   overflow-wrap: anywhere;
 }
 
+.communication-image {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.communication-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+@media (min-width: 769px) {
+  #communication-list .resource-card:has(> .communication-image) {
+    display: grid;
+    grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .communication-image {
+    margin-bottom: 0;
+  }
+}
+
 @media (min-width: 1201px) and (max-width: 1350px) {
   .nav-links {
     gap: 4px;

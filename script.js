@@ -1352,6 +1352,18 @@ function renderCommunications() {
     button.hreflang = item.publicationLanguage;
     actions.append(button);
     card.append(actions);
+    if (item.image) {
+      const link = communicationLink(item.articleUrl, "", "communication-image");
+      link.setAttribute("aria-label", item.imageLinkLabel?.[lang] || button.textContent);
+      const image = createElement("img");
+      image.alt = item.imageAlt?.[lang] || "";
+      image.addEventListener("error", () => link.remove());
+      image.src = item.image;
+      link.append(image);
+      const content = createElement("div");
+      content.append(...card.childNodes);
+      card.append(link, content);
+    }
     return card;
   }));
 }
