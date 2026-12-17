@@ -2,10 +2,19 @@
 const translations = {
   en: {
     brand: { name: "Academic Research Portal" },
+    communication: {
+      "title": "Science Communication",
+      "intro": "This section features articles and other contributions aimed at communicating academic research findings to non-specialist audiences.",
+      "article": "What online reviews reveal: what makes dining at a Michelin-starred restaurant exceptional",
+      "source": "The Conversation Spain · December 3, 2026",
+      "summary": "An analysis of more than 70,000 online reviews reveals which aspects of the dining experience determine customer satisfaction with Michelin-starred restaurants in Spain.",
+      "read": "Read the article in Spanish"
+    },
     nav: {
       home: "Home",
       publications: "Publications",
-      projects: "References",
+      communication: "Science Communication",
+      projects: "Bibliography",
       researchResources: "Research Resources",
       about: "About"
     },
@@ -271,9 +280,18 @@ const translations = {
   },
   es: {
     brand: { name: "Portal Académico de Investigación" },
+    communication: {
+      "title": "Divulgación científica",
+      "intro": "Esta sección reúne artículos y otras contribuciones orientadas a acercar los resultados de la investigación académica a un público no especializado.",
+      "article": "Lo que cuentan las reseñas online: qué hace excepcional la experiencia de comer en un restaurante con estrella Michelin",
+      "source": "The Conversation España · 3 de diciembre de 2026",
+      "summary": "Un análisis de más de 70.000 reseñas online revela qué aspectos de la experiencia gastronómica determinan la satisfacción de los clientes de los restaurantes españoles con estrella Michelin.",
+      "read": "Leer el artículo"
+    },
     nav: {
       home: "Inicio",
       publications: "Publicaciones",
+      communication: "Divulgación científica",
       projects: "Bibliografía",
       researchResources: "Recursos de investigación",
       about: "Sobre mí"
@@ -541,6 +559,16 @@ const translations = {
 };
 
 const pageMetadata = {
+  communication: {
+    "en": {
+      "title": "Science Communication | Academic Research Portal",
+      "description": "Science communication articles and contributions by Ramón Barrera-Barrera."
+    },
+    "es": {
+      "title": "Divulgación científica | Portal Académico de Investigación",
+      "description": "Artículos y contribuciones de divulgación científica de Ramón Barrera-Barrera."
+    }
+  },
   home: {
     en: {
       title: "Academic Research Portal – Ramón Barrera Barrera",

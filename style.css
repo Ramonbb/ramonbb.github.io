@@ -1374,7 +1374,25 @@ a:focus-visible {
   font-weight: 700;
 }
 
-@media (max-width: 1050px) {
+html:lang(es) body[data-page="communication"] p[lang="en"] {
+  display: none;
+}
+
+body[data-page="communication"] main {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1201px) and (max-width: 1350px) {
+  .nav-links {
+    gap: 4px;
+  }
+
+  .nav-links a {
+    padding-inline: 5px;
+  }
+}
+
+@media (max-width: 1200px) {
   .nav-toggle {
     display: block;
   }
@@ -1400,7 +1418,9 @@ a:focus-visible {
   .nav-links a {
     width: 100%;
   }
+}
 
+@media (max-width: 1050px) {
   .hero-grid,
   .identity-hero-grid,
   .homepage-profile-grid,
